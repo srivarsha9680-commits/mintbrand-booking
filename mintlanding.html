@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mintBook - Stop Paying Monthly for Scheduling Tools</title>
+    <style>
+        :root {
+            --mint-primary: #10b981;
+            /* Emerald/Mint Green */
+            --mint-dark: #064e3b;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-400: #94a3b8;
+            --white: #ffffff;
+            --bg-light: #f0fdf4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--slate-900);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--mint-dark);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--mint-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .nav-cta {
+            background: var(--mint-primary);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--mint-dark);
+        }
+
+        .nav-cta-secondary {
+            background: transparent;
+            color: var(--slate-900);
+            border: 1px solid rgba(15, 23, 42, 0.16);
+        }
+
+        .nav-cta-secondary:hover {
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 10% 80px;
+            text-align: center;
+            background: radial-gradient(circle at top right, var(--bg-light), var(--white));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--slate-900);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            color: var(--slate-700);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--mint-primary);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* COMPARISON / PROBLEM SECTION */
+        .comparison {
+            padding: 80px 10%;
+            background: var(--slate-900);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .comparison h3 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .comparison-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .comp-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            width: 300px;
+            text-align: left;
+        }
+
+        .comp-card.bad {
+            border-top: 4px solid #ef4444;
+        }
+
+        .comp-card.good {
+            border-top: 4px solid var(--mint-primary);
+        }
+
+        .comp-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .comp-card ul {
+            list-style: none;
+        }
+
+        .comp-card ul li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--slate-400);
+        }
+
+        /* VALUE BULLETS */
+        .features {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .features h3 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--slate-900);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: border 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--mint-primary);
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--mint-dark);
+        }
+
+        .feature-item p {
+            color: var(--slate-700);
+            font-size: 0.95rem;
+        }
+
+        /* PRICING SECTION */
+        .pricing {
+            padding: 100px 10%;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .pricing p.sub {
+            color: var(--slate-700);
+            margin-bottom: 60px;
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            width: 320px;
+            text-align: left;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--mint-primary);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--mint-primary);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price-card .amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 20px;
+        }
+
+        .price-card .amount span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--slate-400);
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .price-card ul li {
+            margin-bottom: 12px;
+            color: var(--slate-700);
+            font-size: 0.95rem;
+        }
+
+        .price-cta {
+            display: block;
+            text-align: center;
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .price-cta:hover {
+            background: var(--mint-dark);
+        }
+
+        .price-card.popular .price-cta {
+            background: var(--mint-primary);
+        }
+
+        /* DEMO & GUARANTEE */
+        .demo-section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .demo-section a {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: var(--mint-primary);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid var(--mint-primary);
+        }
+
+        .guarantee {
+            margin-top: 60px;
+            padding: 20px;
+            background: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            text-align: left;
+            border-radius: 0 8px 8px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 10%;
+            background: var(--slate-900);
+            color: var(--slate-400);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">mint<span>Book</span> <small style="font-size: 12px; font-weight: 400; color: #94a3b8;">by
+                mintBrand</small></div>
+        <div class="nav-actions">
+            <a href="https://mintbrand.buzz/booking/book.php?u=1&e=customer-chat" class="nav-cta">Book Demo</a>
+            <a href="https://mintbrand.buzz/booking/admin/index.php" class="nav-cta nav-cta-secondary">Admin Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Stop Paying Monthly for Scheduling Tools</h1>
+        <h2>Get your own booking system installed directly on your website. One-time setup, zero monthly fees, full
+            control.</h2>
+        <a href="https://mintbrand.buzz/booking/book.php?u=1&e=customer-chat" class="hero-cta">Claim Your Booking System
+            →</a>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="comparison">
+        <h3>The "Calendly Trap" is Real</h3>
+        <div class="comparison-grid">
+            <div class="comp-card bad">
+                <h4>❌ Typical SaaS Tools</h4>
+                <ul>
+                    <li>🔴 $15–$20/month forever</li>
+                    <li>🔴 Branded on *their* domain</li>
+                    <li>🔴 Lack of deep customization</li>
+                    <li>🔴 Price hikes out of your control</li>
+                </ul>
+            </div>
+            <div class="comp-card good">
+                <h4>✅ mintBook (Yours Forever)</h4>
+                <ul>
+                    <li>🟢 One-time setup cost</li>
+                    <li>🟢 Installed on *your* website</li>
+                    <li>🟢 Custom branded to your biz</li>
+                    <li>🟢 You own the software 100%</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h3>Everything You Need to Book Clients</h3>
+        <div class="features-grid">
+            <div class="feature-item">
+                <h4>📥 Direct Website Bookings</h4>
+                <p>Keep clients on your site instead of sending them to a 3rd party app. Better for SEO, better for
+                    conversions.</p>
+            </div>
+            <div class="feature-item">
+                <h4>📧 Automatic Email Confirmations</h4>
+                <p>Instantly confirm appointments and reduce no-shows without lifting a finger.</p>
+            </div>
+            <div class="feature-item">
+                <h4>📅 Built-In Smart Calendar</h4>
+                <p>Set your availability and let clients book time that actually works for you.</p>
+            </div>
+            <div class="feature-item">
+                <h4>📱 Mobile & Desktop Ready</h4>
+                <p>Flawless booking experience whether your client is on a phone or a computer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing">
+        <h2>Simple, One-Time Pricing</h2>
+        <p class="sub">No subscriptions. No hidden fees. We set it up for you.</p>
+
+        <div class="pricing-grid">
+            <!-- Tier 1 -->
+            <div class="price-card">
+                <h3>Standard Setup</h3>
+                <div class="amount">$149 <span>one-time</span></div>
+                <ul>
+                    <li>✅ Setup + Installation</li>
+                    <li>✅ Installed on your domain</li>
+                    <li>✅ Email notifications configured</li>
+                    <li>✅ 1 booking page</li>
+                </ul>
+                <a href="mailto:youremail@mintbrand.buzz?subject=Standard%20Setup%20-%20$149" class="price-cta">Get
+                    Standard</a>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="price-card popular">
+                <div class="popular-badge">MOST POPULAR</div>
+                <h3>Pro Setup</h3>
+                <div class="amount">$299 <span>one-time</span></div>
+                <ul>
+                    <li>✅ Everything in Standard</li>
+                    <li>✅ Custom design matching brand</li>
+                    <li>✅ Multiple booking types</li>
+                    <li>✅ Priority delivery</li>
+                </ul>
+                <a href="mailto:youremail@mintbrand.buzz?subject=Pro%20Setup%20-%20$299" class="price-cta">Get Pro</a>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="price-card">
+                <h3>Growth Bundle</h3>
+                <div class="amount">$499 <span>one-time</span></div>
+                <ul>
+                    <li>✅ Everything in Pro</li>
+                    <li>✅ Website + Booking + SEO</li>
+                    <li>✅ Hosting guidance included</li>
+                    <li>✅ Full digital presence overhaul</li>
+                </ul>
+                <a href="mailto:youremail@mintbrand.buzz?subject=Growth%20Bundle%20-%20$499" class="price-cta">Get
+                    Growth</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO & GUARANTEE -->
+    <section class="demo-section">
+        <h3>Try It Live</h3>
+        <p>See exactly what your clients will experience.</p>
+        <a href="https://mintbrand.buzz/booking/book.php?u=1&e=customer-chat">Book a Live Demo →</a>
+
+        <div class="guarantee">
+            <strong>🔒 7-Day Satisfaction Guarantee</strong>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #334155;">We want you to be thrilled with your new
+                booking system. If you're not 100% satisfied within the first 7 days, we'll make it right or refund your
+                money.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 mintBrand. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

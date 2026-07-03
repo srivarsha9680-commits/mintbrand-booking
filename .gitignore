@@ -1,0 +1,52 @@
+# Git ignore file for Proschedule
+# DO NOT commit sensitive files
+
+# Environment Configuration
+.env
+.env.local
+.env.production
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.zip
+*.tar.gz
+
+# Database exports
+*.sql
+
+# Cache
+cache/
+__pycache__/
+
+# Node modules (if applicable)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Composer
+vendor/
+composer.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor backups
+*.~
+*.bkp
